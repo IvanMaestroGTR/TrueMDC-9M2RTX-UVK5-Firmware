@@ -2525,17 +2525,10 @@ void BK4819_send_MDC1200(const uint8_t op, const uint8_t arg, const uint16_t id,
             } \
         } while (0)
 
-        if (use_extended_preamble) {
-            for (unsigned int cycle = 0; cycle < preamble_cycles; cycle++) {
-                for (unsigned int symbol = 0; symbol < 33u; symbol++)
-                    MDC_TX_SEND_SYMBOL(0u);
-                for (unsigned int symbol = 0; symbol < 20u; symbol++)
-                    MDC_TX_SEND_SYMBOL(1u);
-            }
-        } else {
-            for (unsigned int symbol = 0; symbol < 20u; symbol++)
-                MDC_TX_SEND_SYMBOL(0u);
+        for (unsigned int cycle = 0; cycle < preamble_cycles; cycle++) {
             for (unsigned int symbol = 0; symbol < 33u; symbol++)
+                MDC_TX_SEND_SYMBOL(0u);
+            for (unsigned int symbol = 0; symbol < 20u; symbol++)
                 MDC_TX_SEND_SYMBOL(1u);
         }
 
