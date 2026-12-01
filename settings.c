@@ -195,13 +195,16 @@ void SETTINGS_InitEEPROM(void)
 #endif
 #endif
 
-    // 0F20..0F27 - FLEETSYNC Unit (custom reserved block)
-#ifdef ENABLE_FLEETSYNC
+    // 0F20..0F27 - FleetSync settings and ID Tap preference.
+#ifdef ENABLE_MDC1200
     EEPROM_ReadBuffer(0x0F20, Data, 8);
+    gEeprom.ID_TAP = (Data[3] < 2) ? Data[3] : false;
+#ifdef ENABLE_FLEETSYNC
     gEeprom.FLEETSYNC_UNIT = ((uint16_t)Data[1] << 8) | Data[0];
     if (gEeprom.FLEETSYNC_UNIT < FLEETSYNC_UNIT_MIN || gEeprom.FLEETSYNC_UNIT > FLEETSYNC_UNIT_MAX)
         gEeprom.FLEETSYNC_UNIT = FLEETSYNC_UNIT_MIN;
     gEeprom.FLEETSYNC_PTT_ID_DELAY = (Data[2] >= 2 && Data[2] <= 10) ? Data[2] : 2;
+#endif
 #endif
 
     // 0ED0..0ED7
@@ -636,12 +639,15 @@ void SETTINGS_SaveSettings(void)
     State[6] = 0xFF;
 #endif
     EEPROM_WriteBuffer(0x0EA8, State,8);
-#ifdef ENABLE_FLEETSYNC
-    // 0F20..0F27 - FLEETSYNC Unit (custom reserved block)
+#ifdef ENABLE_MDC1200
+    // 0F20..0F27 - FleetSync settings and persistent ID Tap preference.
     memset(State, 0xFF, sizeof(State));
+#ifdef ENABLE_FLEETSYNC
     State[0] = (uint8_t)(gEeprom.FLEETSYNC_UNIT & 0xFF);
     State[1] = (uint8_t)((gEeprom.FLEETSYNC_UNIT >> 8) & 0xFF);
     State[2] = gEeprom.FLEETSYNC_PTT_ID_DELAY;
+#endif
+    State[3] = gEeprom.ID_TAP;
     EEPROM_WriteBuffer(0x0F20, State, 8);
 #endif
     State[0] = gEeprom.DTMF_SIDE_TONE;
