@@ -92,7 +92,6 @@ const t_menu_item MenuList[] =
 
 
                 {/*"STE",*/    VOICE_ID_INVALID, MENU_STE, STR_STE},
-                {/*"C.End",*/  VOICE_ID_INVALID, MENU_END_CALL_TONE, "C.End"},
                 {/*"1 Call",*/ VOICE_ID_INVALID, MENU_1_CALL, STR_V_1_CALL},
 
 #ifdef ENABLE_CUSTOM_SIDEFUNCTIONS
@@ -136,7 +135,11 @@ const t_menu_item MenuList[] =
 //                {/*"Tx 500",*/ VOICE_ID_INVALID,                       MENU_500TX         ,STR_TX_500}, // was "500TX"
 //                {/*"350 En",*/ VOICE_ID_INVALID,                       MENU_350EN         ,STR_V_350_EN}, // was "350EN"
                 {/*"TPT",*/    VOICE_ID_INVALID, MENU_TALK_PERMIT_TONE, "TPT"},
+                {/*"C.End",*/  VOICE_ID_INVALID, MENU_END_CALL_TONE, "C.End"},
                 {/*"Rx.Led",*/ VOICE_ID_INVALID, MENU_RX_LM, "Rx.Led"},
+#ifdef ENABLE_MDC1200
+                {/*"ID Tap",*/ VOICE_ID_INVALID, MENU_ID_TAP, "ID Tap"},
+#endif
                 {/*"F Lock",*/ VOICE_ID_INVALID, MENU_F_LOCK, STR_F_LOCK},
 #ifdef ENABLE_F_CAL_MENU//0
                 {/*"FrCali",*/ VOICE_ID_INVALID,                       MENU_F_CALI        ,""}, // reference xtal calibration
@@ -790,6 +793,9 @@ void UI_DisplayMenu(void) {
             break;
 
         case MENU_END_CALL_TONE:
+#ifdef ENABLE_MDC1200
+        case MENU_ID_TAP:
+#endif
             strcpy(String, gSubMenu_OFF_ON[gSubMenuSelection]);
             break;
 
