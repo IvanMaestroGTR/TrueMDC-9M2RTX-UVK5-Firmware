@@ -228,6 +228,9 @@ int MENU_GetLimits(uint8_t menu_id, int32_t *pMin, int32_t *pMax) {
             break;
 
         case MENU_END_CALL_TONE:
+#ifdef ENABLE_MDC1200
+        case MENU_ID_TAP:
+#endif
             *pMin = 0;
             *pMax = ARRAY_SIZE(gSubMenu_OFF_ON) - 1;
             break;
@@ -680,6 +683,11 @@ void MENU_AcceptSetting(void) {
         case MENU_END_CALL_TONE:
             gEeprom.END_CALL_TONE = gSubMenuSelection;
             break;
+#ifdef ENABLE_MDC1200
+        case MENU_ID_TAP:
+            gEeprom.ID_TAP = gSubMenuSelection;
+            break;
+#endif
 
         case MENU_RP_STE:
             if (gEeprom.PTT_ID == PTT_ID_MODE_DTMF_PRE ||
@@ -953,6 +961,11 @@ void MENU_ShowCurrentSetting(void) {
         case MENU_END_CALL_TONE:
             gSubMenuSelection = gEeprom.END_CALL_TONE;
             break;
+#ifdef ENABLE_MDC1200
+        case MENU_ID_TAP:
+            gSubMenuSelection = gEeprom.ID_TAP;
+            break;
+#endif
 
         case MENU_STEP:
             gSubMenuSelection = FREQUENCY_GetSortedIdxFromStepIdx(gTxVfo->STEP_SETTING);
