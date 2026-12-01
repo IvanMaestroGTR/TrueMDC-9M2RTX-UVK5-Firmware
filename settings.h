@@ -296,6 +296,7 @@ typedef struct {
 #ifdef ENABLE_MDC1200
     uint8_t                  MDC1200_PREAMBLE_DURATION;  // 1-10 cycles
     MDC_PREAMBLE_WHEN_t      MDC1200_PREAMBLE_WHEN;
+    bool                     ID_TAP;                     // Local MDC1200/FleetSync FFSK speaker monitor
 #ifdef ENABLE_FLEETSYNC
     uint16_t                 FLEETSYNC_FLEET;
     uint16_t                 FLEETSYNC_UNIT;
