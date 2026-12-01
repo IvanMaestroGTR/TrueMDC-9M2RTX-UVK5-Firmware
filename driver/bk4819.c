@@ -2432,6 +2432,8 @@ void BK4819_send_MDC1200(const uint8_t op, const uint8_t arg, const uint16_t id,
     const bool use_extended_preamble = (preamble_duration != 0u);
     const unsigned int preamble_cycles = use_extended_preamble ? preamble_duration : 1u;
     const bool play_id_tap = gEeprom.ID_TAP;
+    const bool speaker_was_enabled = gEnableSpeaker;
+    uint16_t saved_reg47 = 0;
 
     // Keep the existing MDC1200 encoder and its output byte-for-byte unchanged.
     const unsigned int mdc_size = MDC1200_encode_single_packet(packet, op, arg, id);
@@ -2453,7 +2455,9 @@ void BK4819_send_MDC1200(const uint8_t op, const uint8_t arg, const uint16_t id,
     BK4819_EnterTxMute();
 
     if (play_id_tap) {
+        saved_reg47 = BK4819_ReadRegister(BK4819_REG_47);
         AUDIO_AudioPathOn();
+        gEnableSpeaker = true;
         BK4819_SetAF(BK4819_AF_BEEP);
     }
 
@@ -2550,8 +2554,10 @@ void BK4819_send_MDC1200(const uint8_t op, const uint8_t arg, const uint16_t id,
     BK4819_WriteRegister(BK4819_REG_70, 0);
     BK4819_WriteRegister(BK4819_REG_30, saved_reg30);
     if (play_id_tap) {
-        AUDIO_AudioPathOff();
-        BK4819_SetAF(BK4819_AF_MUTE);
+        BK4819_WriteRegister(BK4819_REG_47, saved_reg47);
+        if (!speaker_was_enabled)
+            AUDIO_AudioPathOff();
+        gEnableSpeaker = speaker_was_enabled;
     }
     BK4819_ExitTxMute();
 }
@@ -2563,6 +2569,8 @@ void BK4819_send_MDC1200(const uint8_t op, const uint8_t arg, const uint16_t id,
         uint8_t packet[FLEETSYNC_PACKET_SIZE];
         const unsigned int packet_size = FleetSync_encode_ani(packet, fleet, unit, end_of_transmission);
         const bool play_id_tap = gEeprom.ID_TAP;
+        const bool speaker_was_enabled = gEnableSpeaker;
+        uint16_t saved_reg47 = 0;
 
         /*
          * FleetSync II: 24 alternating preamble bits, followed by the complete
@@ -2578,7 +2586,9 @@ void BK4819_send_MDC1200(const uint8_t op, const uint8_t arg, const uint16_t id,
         BK4819_EnterTxMute();
 
         if (play_id_tap) {
+            saved_reg47 = BK4819_ReadRegister(BK4819_REG_47);
             AUDIO_AudioPathOn();
+            gEnableSpeaker = true;
             BK4819_SetAF(BK4819_AF_BEEP);
         }
 
@@ -2645,8 +2655,10 @@ void BK4819_send_MDC1200(const uint8_t op, const uint8_t arg, const uint16_t id,
         BK4819_WriteRegister(BK4819_REG_70, 0);
         BK4819_WriteRegister(BK4819_REG_30, saved_reg30);
         if (play_id_tap) {
-            AUDIO_AudioPathOff();
-            BK4819_SetAF(BK4819_AF_MUTE);
+            BK4819_WriteRegister(BK4819_REG_47, saved_reg47);
+            if (!speaker_was_enabled)
+                AUDIO_AudioPathOff();
+            gEnableSpeaker = speaker_was_enabled;
         }
         BK4819_ExitTxMute();
     }
