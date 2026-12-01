@@ -107,10 +107,13 @@ The current firmware uses individual menu items rather than a nested Signalling 
 | **28** | `MDCPre` | Configure additional MDC1200 preamble duration |
 | **29** | `MDCWhn` | Select MDC1200 preamble placement |
 | **30** | `PTT ID` | Select PTT-ID signalling mode |
-| **40** | `D ST` | DTMF side tone control |
-| **44** | `TPT` | Talk Permit Tone selection |
+| **39** | `D ST` | DTMF side tone control |
+| **43** | `TPT` | Talk Permit Tone selection |
+| **44** | `C.End` | Enable or disable the call-end tone |
+| **45** | `Rx.Led` | RX LED behaviour |
+| **46** | `ID Tap` | Local MDC1200/FleetSync signalling audio monitor |
 
-> Menu numbers above correspond to the current firmware build configuration. TPT (Menu 44) is currently accessible on the firmware and is documented as-is.
+> Menu numbers above correspond to the current firmware build configuration. The additional items are arranged as TPT, C.End, Rx.Led, then ID Tap.
 
 ### Menu 27 — ID Dly
 
@@ -156,14 +159,14 @@ Available modes:
 - Post DTMF
 - Both DTMF
 
-### Menu 40 — D ST
+### Menu 39 — D ST
 
 Controls the DTMF side tone:
 
 - Off
 - On
 
-### Menu 44 — TPT
+### Menu 43 — TPT
 
 Talk Permit Tone selection:
 
@@ -173,7 +176,25 @@ Talk Permit Tone selection:
 - Kenw
 - Auto
 
-A nested Signalling menu is planned for version 9.
+### Menu 44 — C.End
+
+Enables or disables the three-note call-end tone.
+
+- Off
+- On
+
+### Menu 45 — Rx.Led
+
+Controls the receive LED behaviour.
+
+### Menu 46 — ID Tap
+
+ID Tap enables local speaker monitoring of the MDC1200 or FleetSync FFSK signalling tones during transmission.
+
+- Off: Signalling is transmitted without local speaker audio.
+- On: The transmitted signalling tones are also routed to the radio's local speaker.
+
+ID Tap is persistent and saved in EEPROM. It does not change the transmitted signalling data, tone frequencies, or bit timing.
 
 ## UI Tone Control
 
