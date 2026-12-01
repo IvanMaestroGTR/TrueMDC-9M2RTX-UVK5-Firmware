@@ -142,6 +142,9 @@ enum {
 #endif
     MENU_RX_LM,
     MENU_TALK_PERMIT_TONE,
+#ifdef ENABLE_MDC1200
+    MENU_ID_TAP,
+#endif
     MENU_BATTYP
 };
 
