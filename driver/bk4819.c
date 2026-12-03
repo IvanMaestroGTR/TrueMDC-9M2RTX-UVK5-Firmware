@@ -740,7 +740,7 @@ void BK4819_SetFilterBandwidth(const BK4819_FilterBandwidth_t Bandwidth, const b
                     (0u << 15) |
                     (1u << 12) |
                     (1u << 9) |
-                    (3u << 6) |
+                    (1u << 6) |     // 2.5 kHz AFTxLPF2 low-pass to reduce high-frequency hiss
                     (0u << 4) |
                     (1u << 3) |
                     (0u << 2) |
