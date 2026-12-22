@@ -1310,11 +1310,20 @@ void BK4819_PlayTalkPermitToneTx(uint8_t mode, bool delay_speaker_open) {
     SYSTEM_DelayMs(1);
     GPIO_ClearBit(&GPIOC->DATA, 4);
     SYSTEM_DelayMs(1);
-    BK4819_SetAF(BK4819_AF_MUTE);
-    BK4819_TxOn_Beep();
+    //BK4819_SetAF(BK4819_AF_MUTE);
+    //BK4819_TxOn_Beep();
+
+    /*
+     * TxOn_Beep() restores REG_30 with the microphone path enabled.
+     * Keep the microphone muted while the TX audio path settles after
+     * the talk-permit tone, then open it cleanly. This delay is after
+     * the tone and does not delay RF key-up or alter MDC/FleetSync data.
+     */
+    BK4819_MuteMic();
     SYSTEM_DelayMs(1);
     BK4819_ExitTxMute();
     SYSTEM_DelayMs(1);
+    BK4819_UnmuteMic();
 
     UI_SetTalkPermitToast(TALK_PERMIT_TOAST_SEND, 0);
 }
